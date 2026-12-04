@@ -18,6 +18,12 @@ local environments = {
     placeholders = true,
   },
   {
+    name = "rex",
+    terminal = "rex",
+    supported = true,
+    placeholders = true,
+  },
+  {
     name = "wezterm",
     terminal = "wezterm",
     supported = true,
