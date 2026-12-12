@@ -137,6 +137,10 @@ function M.open(cmd, opts)
 
   if auto_close then
     terminal:on("TermClose", function()
+      -- -1: Neovim stopped the job because its buffer was deleted, which is no failure
+      if type(vim.v.event) == "table" and vim.v.event.status == -1 then
+        return
+      end
       if type(vim.v.event) == "table" and vim.v.event.status ~= 0 then
         Snacks.notify.error("Terminal exited with code " .. vim.v.event.status .. ".\nCheck for any errors.")
         return
