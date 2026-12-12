@@ -75,7 +75,7 @@ local terminals = setmetatable({}, {
 local function jobstart(cmd, opts)
   opts = opts or {}
   local fn = vim.fn.jobstart
-  if vim.fn.termopen then
+  if vim.fn.has("nvim-0.11.4") == 0 then
     opts.term = nil
     fn = vim.fn.termopen
   end
